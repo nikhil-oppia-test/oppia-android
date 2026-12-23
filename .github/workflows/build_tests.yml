@@ -28,8 +28,9 @@ jobs:
       CACHE_DIRECTORY: ~/.bazel_cache
       # To save CI time, the production (R8-minified) flavors are only built in the merge queue and
       # on develop, not for every PR update. The job itself still runs for PRs so that each required
-      # check is reported with the same name for both PRs and merge groups.
-      NEEDS_BUILD: ${{ github.event_name != 'pull_request' || matrix.flavor == 'dev' }}
+      # check is reported with the same name for both PRs and merge groups. PRs into other branches
+      # (such as release branches) do not go through the merge queue, so they build all flavors.
+      NEEDS_BUILD: ${{ github.event_name != 'pull_request' || github.base_ref != 'develop' || matrix.flavor == 'dev' }}
     steps:
       - name: Skip production flavor build
         if: ${{ env.NEEDS_BUILD != 'true' }}

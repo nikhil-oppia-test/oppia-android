@@ -58,3 +58,8 @@
 -keepclassmembers class * implements android.os.Parcelable {
   public static *** CREATOR;
 }
+
+# TEST ONLY (must not be merged): this rule is intentionally missing its closing brace so that R8
+# fails for the minified flavors.
+-keep class org.oppia.android.app.** {
+  public <init>(...);
